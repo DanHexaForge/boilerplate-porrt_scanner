@@ -27,11 +27,11 @@ def get_open_ports(target, port_range, verbose=False):
         except socket.herror:
             hostname = target
 
+
         output = f"Open ports for {hostname} ({ip})\nPORT     SERVICE\n"
-        for port in open_ports:
-            service = common_ports.ports_and_services.get(port, "unknown")
-            output += f"{port:<9}{service}\n"
+        for ports, service in common_ports.ports_and_services.items():
+            if ports in open_ports:
+                output += (f"{ports}   {service}\n")
         return output.strip()
-
+        
     return open_ports
-
